@@ -1,17 +1,17 @@
 ### Get all products
-GET http://localhost:3000/api/products
+GET http://localhost:3000/products
 Accept: application/json
 
 ###
 
 ### Get product by ID
-GET http://localhost:3000/api/products/1
+GET http://localhost:3000/products/1
 Accept: application/json
 
 ###
 
 ### Create a new product
-POST http://localhost:3000/api/products
+POST http://localhost:3000/products
 Content-Type: application/json
 
 {
@@ -22,7 +22,7 @@ Content-Type: application/json
 ###
 
 ### Update product
-PUT http://localhost:3000/api/products/34
+PUT http://localhost:3000/products/34
 Content-Type: application/json
 
 {
@@ -33,4 +33,4 @@ Content-Type: application/json
 ###
 
 ### Delete product
-DELETE http://localhost:3000/api/products/4
+DELETE http://localhost:3000/products/4

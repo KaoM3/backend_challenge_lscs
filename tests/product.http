@@ -15,22 +15,34 @@ POST http://localhost:3000/products
 Content-Type: application/json
 
 {
-  "name": "PC",
-  "price": "1999.99"
+  "name": "Test Product",
+  "price": "999.99"
+}
+
+###
+
+### Partially Update product
+PATCH http://localhost:3000/products/1
+Content-Type: application/json
+
+{
+  "price": "1949.99"
 }
 
 ###
 
 ### Update product
-PUT http://localhost:3000/products/34
+PUT http://localhost:3000/products/1
 Content-Type: application/json
 
 {
-  "name": "Updated Product",
-  "price": -2999.99
+  "name": "Test Product Full Update",
+  "price": "1999.99",
+  "description": "Test Valid Description",
+  "stock_quantity": 10
 }
 
 ###
 
 ### Delete product
-DELETE http://localhost:3000/products/4
+DELETE http://localhost:3000/products/1

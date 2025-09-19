@@ -1,59 +1,65 @@
 const express = require('express');
 const router = express.Router();
-const db = require('../db/knex');
+const Product = require('../models/Product');
+const validate = require('../middleware/validate');
+const productSchema = require('../validators/productSchema');
 
-// GET all products
+// GET /products
 router.get('/', async (req, res) => {
   try {
-    const products = await db('products').select('*');
+    const products = await Product.findAll();
     res.json(products);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch products' });
   }
 });
 
-// GET product by id
+// GET /products/:id
 router.get('/:id', async (req, res) => {
   try {
-    const product = await db('products').where({ id: req.params.id }).first();
-    if (!product) return res.status(404).json({ error: 'Product not found' });
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ message: 'Product not found' });
+    }
     res.json(product);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch product' });
   }
 });
 
-// POST new product
-router.post('/', async (req, res) => {
+// POST /products
+router.post('/', validate(productSchema), async (req, res) => {
   try {
-    const [id] = await db('products').insert(req.body);
-    const newProduct = await db('products').where({ id }).first();
-    res.status(201).json(newProduct);
+    const created = await Product.create(req.body);
+    res.status(201).json(created);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Failed to create product' });
   }
 });
 
-// PUT update product
-router.put('/:id', async (req, res) => {
+// PUT /products/:id
+router.put('/:id', validate(productSchema), async (req, res) => {
   try {
-    const updated = await db('products').where({ id: req.params.id }).update(req.body);
-    if (!updated) return res.status(404).json({ error: 'Product not found' });
-    const product = await db('products').where({ id: req.params.id }).first();
-    res.json(product);
+    const updated = await Product.update(req.params.id, req.body);
+    if (!updated) return res.status(404).json({ message: 'Product not found' });
+    res.json(updated);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Failed to update product' });
   }
 });
 
-// DELETE product
+// DELETE /products/:id
 router.delete('/:id', async (req, res) => {
   try {
-    const deleted = await db('products').where({ id: req.params.id }).del();
-    if (!deleted) return res.status(404).json({ error: 'Product not found' });
-    res.json({ message: 'Product deleted' });
+    await Product.delete(req.params.id);
+    res.status(204).send();
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Failed to delete product' });
   }
 });
 
